@@ -1,0 +1,26 @@
+import pandas as pd
+import zipfile
+from pathlib import Path
+
+excel_path = r"Excel_File_Path"
+folder_path = Path(r"Folder_Path")
+zip_path = r"ZipFile_Folder_Path"
+
+# Read the list
+df = pd.read_excel(excel_path)
+
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
+    for _, row in df.dropna(subset=["Affiliation Agreements", "Path"]).iterrows():
+        filename = str(row["Affiliation Agreements"])    
+        relative_path = str(row["Path"]).split("Student Files/", 1)[-1]
+        file_path = folder_path / relative_path / filename
+
+        if file_path.is_file():
+            zipf.write(file_path, arcname=file_path.name)
+        else:
+            print(f"Not Found: {filename}")
+   
+
+print("ZIP file created!")
+
+
