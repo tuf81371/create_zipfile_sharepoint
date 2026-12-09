@@ -10,9 +10,9 @@ zip_path = r"ZipFile_Folder_Path"
 df = pd.read_excel(excel_path)
 
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-    for _, row in df.dropna(subset=["Affiliation Agreements", "Path"]).iterrows():
-        filename = str(row["Affiliation Agreements"])    
-        relative_path = str(row["Path"]).split("Student Files/", 1)[-1]
+    for _, row in df.dropna(subset=["Identifier_Column", "Path_Column"]).iterrows():
+        filename = str(row["Identifier_Column"])    
+        relative_path = str(row["Path_Column"]).split("Student Files/", 1)[-1]
         file_path = folder_path / relative_path / filename
 
         if file_path.is_file():
